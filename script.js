@@ -5,7 +5,7 @@ const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS
 const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 
 // 🚀 CHECK IN FUNCTION
-async function checkIn() {
+window.checkIn = async function () {
 
   const name = document.getElementById("name").value;
   const email = document.getElementById("email").value;
@@ -16,7 +16,7 @@ async function checkIn() {
     return;
   }
 
-  const { data, error } = await supabase
+  const { error } = await supabase
     .from("attendance")
     .insert([
       {
@@ -29,9 +29,8 @@ async function checkIn() {
     ]);
 
   if (error) {
-    console.log(error);
-    msg.innerText = "Error: " + error.message;
+    msg.innerText = error.message;
   } else {
     msg.innerText = "Check In Success!";
   }
-}
+};
