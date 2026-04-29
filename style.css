@@ -1,40 +1,20 @@
 body {
   font-family: Arial;
-  background: #0f172a;
+  background: #111;
   color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-}
-
-.container {
-  background: #1e293b;
-  padding: 30px;
-  border-radius: 10px;
-  width: 300px;
   text-align: center;
 }
 
-input {
-  width: 100%;
-  margin: 10px 0;
-  padding: 10px;
-  border: none;
-  border-radius: 5px;
+.card {
+  background: #222;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  display: inline-block;
+  width: 200px;
 }
-
 button {
-  width: 100%;
   padding: 10px;
-  background: #22c55e;
-  border: none;
-  color: white;
-  font-weight: bold;
+  margin-top: 10px;
   cursor: pointer;
-  border-radius: 5px;
-}
-
-button:hover {
-  background: #16a34a;
 }

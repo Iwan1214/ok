@@ -1,39 +1,26 @@
-console.log("SCRIPT LOADED");
+let light = false;
+let fan = false;
 
-const supabaseUrl = "https://cqzlitjlqrbxyrplktba.supabase.co";
-const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxemxpdGpscXJieHlycGxrdGJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0MDUyMjEsImV4cCI6MjA5Mjk4MTIyMX0.2_AP01Ma0bG7xRHMxCmjgAZ9zyrVxDZww4ztPFuJSTc";
+// dummy sensor data
+function updateSensor() {
+  document.getElementById("temp").innerText =
+    (20 + Math.random() * 10).toFixed(1) + " °C";
 
-const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+  document.getElementById("hum").innerText =
+    (40 + Math.random() * 20).toFixed(1) + " %";
+}
 
-// ⭐ IMPORTANT: GLOBAL FUNCTION
-window.checkIn = async function () {
+setInterval(updateSensor, 2000);
+updateSensor();
 
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const msg = document.getElementById("msg");
+function toggleLight() {
+  light = !light;
+  document.getElementById("lightStatus").innerText =
+    light ? "ON" : "OFF";
+}
 
-  console.log("checkIn clicked");
-
-  if (!name || !email) {
-    msg.innerText = "Sila isi nama & email";
-    return;
-  }
-
-  const { error } = await supabase
-    .from("attendance")
-    .insert([
-      {
-        name,
-        email,
-        status: "Present",
-        date: new Date().toISOString().split("T")[0],
-        check_in: new Date().toISOString()
-      }
-    ]);
-
-  if (error) {
-    msg.innerText = error.message;
-  } else {
-    msg.innerText = "Check In Success!";
-  }
-};
+function toggleFan() {
+  fan = !fan;
+  document.getElementById("fanStatus").innerText =
+    fan ? "ON" : "OFF";
+}

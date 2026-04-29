@@ -2,27 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Attendance System</title>
+  <title>Smart Home Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="container">
-    <h1>Attendance System</h1>
+  <h1>🏠 Smart Home Dashboard</h1>
 
-    <input type="text" id="name" placeholder="Nama">
-    <input type="email" id="email" placeholder="Email">
-
-    <button onclick="checkIn()">Check In</button>
-
-    <p id="msg"></p>
+  <div class="card">
+    <h2>🌡️ Temperature</h2>
+    <p id="temp">-- °C</p>
   </div>
 
-  <!-- Supabase library -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <div class="card">
+    <h2>💧 Humidity</h2>
+    <p id="hum">-- %</p>
+  </div>
 
-  <!-- YOUR JS FILE -->
+  <div class="card">
+    <h2>💡 Light</h2>
+    <button onclick="toggleLight()">Toggle Light</button>
+    <p id="lightStatus">OFF</p>
+  </div>
+
+  <div class="card">
+    <h2>🌀 Fan</h2>
+    <button onclick="toggleFan()">Toggle Fan</button>
+    <p id="fanStatus">OFF</p>
+  </div>
+
   <script src="script.js"></script>
-
 </body>
 </html>
